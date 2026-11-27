@@ -1,6 +1,6 @@
-# dsh-research-skills · 科研文献工作流
+# dsh-research-skills · 科研工作流
 
-> 面向 AI Agent（DeepSeek Harness / DSH）的**学术文献技能包**。
+> 面向 DeepSeek Harness（DSH）的**文献调研与课题管理技能包**。
 > 把「一个模糊课题」变成「一份可交付的文献产出」：
 > **检索 → 去重 → 富化 → PRISMA 筛选 → 挑重点 → 取全文 → 引用格式化与真伪校验**。
 >
@@ -10,6 +10,22 @@
 workflow: multi-source search, de-duplication, OpenAlex enrichment, PRISMA-based screening,
 ranked reading lists, legal full-text retrieval, and citation formatting / verification.
 Pure Python + Node, no framework dependency, public APIs only for the core path.
+
+---
+
+## 课题工作台
+
+`research-workbench` 适合需要跨会话推进的课题，可把来源、证据、方案、样品、分析运行和报告版本记录在同一项目目录。只做检索、精读或引用整理时，继续使用 `research`。课题工作台可以按需复用本包的文献工具，也可以使用当前会话已有的来源和分析工具。
+
+将整个 [`research-workbench`](skills/research-workbench/) 目录（含 `references/`）复制到 DSH 扫描的技能目录。只给当前项目安装时，放在项目根目录的 `.dsh/skills/`，按下方安装方式可以全局使用。
+
+在课题会话里运行：
+
+```text
+/research-workbench 整理这个课题已有的 PDF 和实验记录，核对结论依据，列出当前缺口与下一步。
+```
+
+课题资产写入项目文件，由 DSH 会话按需读写。可用的数据源、全文解析、统计和排版能力取决于当前 DSH 环境。
 
 ---
 
@@ -105,6 +121,7 @@ python "$S/selftest.py" --json raw.json --enriched enriched.json
 | 技能 | 作用 |
 |---|---|
 | **`research`** | **入口技能**：五步流水线 + 高频操作 + 铁律 + 指针（建议优先加载这一个） |
+| [`research-workbench`](skills/research-workbench/SKILL.md) | 跨会话推进科研课题，关联证据、方案、实验、分析与报告 |
 | `lit-review` | 检索与筛选的**方法论全文** + 7 个核心脚本 + 画像 |
 | `paper-search` | 全文获取：元数据 → OA 直链 → 机构订阅，经真实浏览器（CDP）取付费全文 |
 | `web-research` | 通用网页抓取：穿透 Cloudflare、复用登录态、多引擎检索、截图取证 |
